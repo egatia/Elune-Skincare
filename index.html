@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eluné Skincare - Project Ega</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-pink: #d88a8a;
+            --text-color: #5d4037;
+            --glass: rgba(255, 255, 255, 0.75);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #fff1f1 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ORNAMEN BACKGROUND --- */
+        body::before, body::after {
+            content: "✿";
+            position: fixed;
+            font-size: 150px;
+            color: rgba(216, 138, 138, 0.1);
+            z-index: -1;
+        }
+        body::before { top: 10%; left: -50px; transform: rotate(-20deg); }
+        body::after { bottom: 10%; right: -50px; transform: rotate(15deg); }
+
+        .bg-circle {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(216, 138, 138, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px;
+            /* Background gambar diubah ke file lokal */
+            background: linear-gradient(rgba(252, 228, 236, 0.5), rgba(252, 228, 236, 0.5)), 
+                        url('elune1.jpeg') no-repeat center center/cover;
+            background-attachment: fixed;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(216, 138, 138, 0.1);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--deep-pink);
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: #a06e6e;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(216, 138, 138, 0.1);
+        }
+
+        .card:hover { transform: translateY(-15px); }
+
+        .card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        /* --- HIGHLIGHT NAMA & NIM SECTION --- */
+        .identity-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            border: 2px dashed var(--deep-pink);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(216, 138, 138, 0.2);
+            position: relative;
+        }
+
+        .identity-container::before {
+            content: "✨ UI/UX Developer ✨";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--deep-pink);
+            color: white;
+            padding: 5px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .name-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--deep-pink);
+            display: block;
+            margin-top: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0px rgba(252, 228, 236, 1);
+        }
+
+        .nim-highlight {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--soft-pink);
+            color: var(--deep-pink);
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 1px solid var(--deep-pink);
+        }
+
+        .info-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .routine-img {
+            max-width: 100%;
+            border-radius: 30px;
+            margin: 30px 0;
+            box-shadow: 0 20px 50px rgba(216, 138, 138, 0.2);
+            border: 8px solid white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--deep-pink);
+            color: white !important;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .footer {
+            padding: 40px;
+            background: #fdf2f5;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .name-highlight { font-size: 2rem; }
+            .nim-highlight { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle" style="top: 20%; right: 5%;"></div>
+    <div class="bg-circle" style="bottom: 10%; left: 10%;"></div>
+
+    <section class="hero-section">
+        <div class="glass-card">
+            <h1>Eluné Skincare</h1>
+            <p class="tagline">"A gentle beauty that glows naturally."</p>
+            <p>Kecantikan alami Anda adalah prioritas utama kami. Dirancang untuk semua jenis kulit dengan sertifikasi <br><strong>BPOM & Dermatology Tested.</strong></p>
+        </div>
+    </section>
+
+    <div class="product-grid">
+        <div class="card"><img src="elune3.jpeg" alt="Product 3"></div>
+        <div class="card"><img src="elune2.jpeg" alt="Product 2"></div>
+        <div class="card"><img src="elune5.jpeg" alt="Product 5"></div>
+    </div>
+
+    <section class="info-section">
+        <div style="max-width: 850px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--deep-pink);">Daily Skincare Routine</h2>
+            <img src="elune4.jpeg" class="routine-img" alt="Routine">
+            <br>
+            <a href="https://wa.me/6281234567" class="cta-button">Konsultasi Gratis via WhatsApp</a>
+        </div>
+    </section>
+
+    <div class="identity-container">
+        <span style="font-size: 0.9rem; letter-spacing: 2px;">PROJECT BY:</span>
+        <span class="name-highlight">Ega Tia Sintia</span>
+        <span class="nim-highlight">B11.2024.09125</span>
+        <div style="margin-top: 20px; font-size: 1.5rem;">🌸🍃✨</div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>@eelune.co</strong> | Eluné Skincare Indonesia</p>
+        <p style="opacity: 0.6; font-size: 0.8rem;">Live on GitHub Pages - 2026</p>
+    </footer>
+
+</body>
+</html>
